@@ -1,6 +1,9 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
+import { LoginProvider } from "./context/LoginContext";
+import Sidebar from "../components/navbar";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -18,11 +21,24 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className="h-full">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased h-full`}
       >
-        {children}
+        <LoginProvider>
+          <div className="flex flex-col min-h-screen">
+            {/* Sidebar can stay fixed or be global */}
+            <div className="flex flex-1 relative">
+              <Sidebar />
+              <div className="flex-1 w-full pt-4 px-4 md:ml-64 transition-all duration-300">
+                <Header />
+                <main className="pb-12">{children}</main>
+                
+                <Footer />
+              </div>
+            </div>
+          </div>
+        </LoginProvider>
       </body>
     </html>
   );
